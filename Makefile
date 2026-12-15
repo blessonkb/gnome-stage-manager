@@ -1,12 +1,12 @@
-UUID = stage-manager@gnome-stage-manager
-VERSION = 2.1.1
+UUID = stage-manager-custom@local
+VERSION = 2.0.4.custom.3
 EXTENSION_DIR = $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 SRC_DIR = src
 SCHEMAS_DIR = $(SRC_DIR)/schemas
 DIST_DIR = dist
 PACK_FILE = $(DIST_DIR)/$(UUID).shell-extension.zip
 
-.PHONY: all build install uninstall clean schemas pack lint restart test pot
+.PHONY: all build install uninstall clean schemas pack lint restart test test-upstream pot
 
 all: build
 
@@ -39,7 +39,7 @@ pack:
 	@cd $(SRC_DIR) && zip -r ../$(PACK_FILE) . \
 		-x "__pycache__/*" "schemas/*.compiled" "*.compiled"
 	@# The zip is a binary distribution of GPL source, so it carries its licence.
-	@zip -q -j $(PACK_FILE) LICENSE
+	@zip -q -j $(PACK_FILE) LICENSE COPYING
 	@echo "Extension packed: $(PACK_FILE)"
 
 # Clean build artifacts
@@ -47,21 +47,18 @@ clean:
 	@rm -rf $(DIST_DIR)
 	@rm -f $(SCHEMAS_DIR)/*.compiled
 
-# Run the offline logic tests (see tests/README.md). Needs node.
-test:
-	@if command -v node >/dev/null 2>&1; then \
-		node tests/build.mjs >/dev/null && node tests/run.mjs; \
-	else \
-		echo "node not found, skipping tests (see tests/README.md)"; \
-	fi
+# Run the custom checks or compare with the inherited 2.1.1 suite.
+test test-upstream:
+	@node tests/build.mjs >/dev/null
+	@node tests/$(if $(filter test-upstream,$@),run,custom).mjs
 
 # Regenerate the translation template from the sources.
 pot:
 	@xgettext --from-code=UTF-8 --language=JavaScript \
 		--keyword=_ --keyword=ngettext:1,2 \
-		--package-name="Stage Manager" --package-version=$(VERSION) \
+		--package-name="Stage Manager Custom" --package-version=$(VERSION) \
 		--copyright-holder="Stage Manager contributors" \
-		--msgid-bugs-address="https://github.com/itsdigvijaysing/gnome-stage-manager/issues" \
+		--msgid-bugs-address="https://github.com/blessonkb/gnome-stage-manager" \
 		-o po/stage-manager.pot $(SRC_DIR)/extension.js $(SRC_DIR)/prefs.js
 	@xgettext --from-code=UTF-8 --join-existing --omit-header \
 		-o po/stage-manager.pot $(SCHEMAS_DIR)/*.gschema.xml

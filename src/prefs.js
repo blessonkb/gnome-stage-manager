@@ -6,7 +6,6 @@ import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
 
 import { ExtensionPreferences, gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
@@ -24,43 +23,6 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         });
         window.add(behaviorPage);
 
-        // Sidebar Layout — the single biggest choice in this page, so it gets
-        // its own segmented switch at the very top rather than a dropdown
-        // buried inside a settings group.
-        const layoutGroup = new Adw.PreferencesGroup({
-            title: _('Sidebar Layout'),
-            description: _('Stack = vertical list of cards (default). Arc = full carousel arrangement.'),
-        });
-        behaviorPage.add(layoutGroup);
-
-        const layoutBox = new Gtk.Box({
-            orientation: Gtk.Orientation.HORIZONTAL,
-            halign: Gtk.Align.CENTER,
-            margin_top: 6,
-            margin_bottom: 6,
-        });
-        layoutBox.add_css_class('linked');
-
-        const layoutKeys = ['stack', 'arc'];
-        const stackToggle = new Gtk.ToggleButton({ label: _('Stack') });
-        const arcToggle = new Gtk.ToggleButton({ label: _('Arc') });
-        arcToggle.set_group(stackToggle);
-        layoutBox.append(stackToggle);
-        layoutBox.append(arcToggle);
-
-        const layoutToggles = [stackToggle, arcToggle];
-        const layoutVal = settings.get_string('sidebar-layout');
-        layoutToggles[Math.max(0, layoutKeys.indexOf(layoutVal))].set_active(true);
-        layoutToggles.forEach((toggle, i) => {
-            toggle.connect('notify::active', () => {
-                if (toggle.active) settings.set_string('sidebar-layout', layoutKeys[i]);
-            });
-        });
-
-        const layoutSwitchRow = new Adw.PreferencesRow({ activatable: false });
-        layoutSwitchRow.set_child(layoutBox);
-        layoutGroup.add(layoutSwitchRow);
-
         const maxGroup = new Adw.PreferencesGroup({
             title: _('Maximize Behaviour'),
             description: _('What happens when a window is maximized'),
@@ -77,7 +39,7 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         const maxLabels = [
             _('Do nothing'),
             _('Move it to a new workspace'),
-            _('Give it its own stage (In Stack Mode)'),
+            _('Give it its own stage'),
         ];
         const maxDropdown = new Gtk.DropDown({
             model: Gtk.StringList.new(maxLabels),
@@ -97,15 +59,12 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         });
         behaviorPage.add(sideGroup);
 
-        // Arc always auto-hides (hover-only, no "always visible" mode) and
-        // never reserves struts — both rows are Stack-only.
         const autoHideSwitch = new Adw.SwitchRow({
             title: _('Auto-hide Sidebar'),
-            subtitle: _('Off = shown, stepping aside when a window covers it (macOS default). On = hover to reveal.'),
+            subtitle: _('Off = always visible (macOS default). On = hover to reveal.'),
         });
         settings.bind('sidebar-auto-hide', autoHideSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
         sideGroup.add(autoHideSwitch);
-        this._bindLayoutSensitivity(autoHideSwitch, settings, 'stack');
 
         const reserveSwitch = new Adw.SwitchRow({
             title: _('Reserve Space for Sidebar'),
@@ -113,17 +72,11 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         });
         settings.bind('sidebar-reserve-space', reserveSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
         sideGroup.add(reserveSwitch);
-        this._bindLayoutSensitivity(reserveSwitch, settings, 'stack');
 
-        // Sidebar Content — what the Stack layout's cards show. Arc has no
-        // equivalent (it always groups by app, one icon per stacked window), so
-        // the whole group is hidden rather than shown inert while layout is arc.
         const contentGroup = new Adw.PreferencesGroup({
             title: _('Sidebar Content'),
-            description: _('Stack layout only'),
         });
         behaviorPage.add(contentGroup);
-        this._bindLayoutVisibility(contentGroup, settings, 'stack');
 
         const modeRow = new Adw.ActionRow({
             title: _('Card Grouping'),
@@ -153,7 +106,7 @@ export default class StageManagerPreferences extends ExtensionPreferences {
 
         const iconSwitch = new Adw.SwitchRow({
             title: _('Show App Icons'),
-            subtitle: _('Display app icon below each thumbnail'),
+            subtitle: _('Display app icons overlapping the lower corner of thumbnails'),
         });
         settings.bind('show-app-icons', iconSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
         contentGroup.add(iconSwitch);
@@ -186,23 +139,6 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         settings.bind('show-on-empty-workspace', emptyWsSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
         smartGroup.add(emptyWsSwitch);
 
-        // Both Stack-only: Arc has its own persistent mode and never parks stages.
-        const coveredSwitch = new Adw.SwitchRow({
-            title: _('Hide When a Window Covers It'),
-            subtitle: _('The sidebar slides out while a window sits under it, so that window stays clickable. Reveal it from the screen edge.'),
-        });
-        settings.bind('sidebar-hide-when-covered', coveredSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        smartGroup.add(coveredSwitch);
-        this._bindLayoutSensitivity(coveredSwitch, settings, 'stack');
-
-        const desktopClickSwitch = new Adw.SwitchRow({
-            title: _('Park Stage on Desktop Click'),
-            subtitle: _('Clicking the empty desktop minimizes the current stage into one card (Groups mode)'),
-        });
-        settings.bind('park-on-desktop-click', desktopClickSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        smartGroup.add(desktopClickSwitch);
-        this._bindLayoutSensitivity(desktopClickSwitch, settings, 'stack');
-
         // Shortcuts
         const shortcutGroup = new Adw.PreferencesGroup({
             title: _('Shortcuts'),
@@ -213,17 +149,6 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         this._addShortcutRow(shortcutGroup, settings, 'toggle-sidebar',
             _('Toggle Sidebar'),
             _('Reveal or hide the sidebar without moving the mouse to the screen edge'));
-        this._addShortcutRow(shortcutGroup, settings, 'keybinding-show-desktop',
-            _('Show Desktop'),
-            _('Reveal the wallpaper by parking the current stage or minimizing every window'));
-        this._addShortcutRow(shortcutGroup, settings, 'keybinding-arc-next',
-            _('Arc: Next Card'), _('Move the arc carousel to the next card'));
-        this._addShortcutRow(shortcutGroup, settings, 'keybinding-arc-prev',
-            _('Arc: Previous Card'), _('Move the arc carousel to the previous card'));
-        this._addShortcutRow(shortcutGroup, settings, 'keybinding-arc-activate',
-            _('Arc: Activate Card'), _('Activate the front card of the arc carousel'));
-        this._addShortcutRow(shortcutGroup, settings, 'keybinding-arc-close',
-            _('Arc: Close Front Window'), _('Close the front window of the arc carousel\'s front card'));
 
         // ── Appearance Page ──
         const lookPage = new Adw.PreferencesPage({
@@ -235,8 +160,8 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         const sizeGroup = new Adw.PreferencesGroup({ title: _('Dimensions') });
         lookPage.add(sizeGroup);
 
-        this._addSpinRow(sizeGroup, settings, 'sidebar-width',
-            _('Sidebar Width'), _('Width in pixels'), 120, 400, 10);
+        this._addSliderRow(sizeGroup, settings, 'sidebar-width',
+            _('Card Size'), _('Adjusts the sidebar width and scales all cards proportionally'), 120, 400, ' px');
         this._addSpinRow(sizeGroup, settings, 'edge-trigger-width',
             _('Edge Trigger Width'), _('Hot zone at screen edge (pixels)'), 1, 20, 1);
         this._addSpinRow(sizeGroup, settings, 'edge-trigger-delay',
@@ -244,15 +169,10 @@ export default class StageManagerPreferences extends ExtensionPreferences {
             _('Pointer must rest on the edge this long before the sidebar opens (ms, 0 = instant)'),
             0, 1000, 50);
 
-        // Stack Layout — position only applies to the Stack layout; the card
-        // list itself stays a vertical column either way (see CLAUDE.md on
-        // why Bottom isn't offered here yet).
         const stackGroup = new Adw.PreferencesGroup({
             title: _('Stack Layout'),
-            description: _('Stack layout only'),
         });
         lookPage.add(stackGroup);
-        this._bindLayoutVisibility(stackGroup, settings, 'stack');
 
         const stackPosRow = new Adw.ActionRow({
             title: _('Panel Position'),
@@ -273,108 +193,23 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         stackPosRow.add_suffix(stackPosDropdown);
         stackGroup.add(stackPosRow);
 
-        // Arc Layout — settings specific to the 'arc' sidebar-layout carousel.
-        const arcGroup = new Adw.PreferencesGroup({
-            title: _('Arc Layout'),
-            description: _('Arc layout only'),
-        });
-        lookPage.add(arcGroup);
-        this._bindLayoutVisibility(arcGroup, settings, 'arc');
-
-        const arcPosRow = new Adw.ActionRow({
-            title: _('Panel Position'),
-            subtitle: _('Screen edge the arc carousel attaches to'),
-        });
-        const arcPosKeys = ['left', 'right', 'bottom'];
-        const arcPosLabels = [_('Left'), _('Right'), _('Bottom')];
-        const arcPosDropdown = new Gtk.DropDown({
-            model: Gtk.StringList.new(arcPosLabels),
-            valign: Gtk.Align.CENTER,
-        });
-        const arcPosVal = settings.get_string('arc-panel-position');
-        arcPosDropdown.set_selected(Math.max(0, arcPosKeys.indexOf(arcPosVal)));
-        arcPosDropdown.connect('notify::selected', () => {
-            const sel = arcPosDropdown.get_selected();
-            settings.set_string('arc-panel-position', arcPosKeys[sel] || 'left');
-        });
-        arcPosRow.add_suffix(arcPosDropdown);
-        arcGroup.add(arcPosRow);
-
-        const arcPersistSwitch = new Adw.SwitchRow({
-            title: _('Persistent Mode'),
-            subtitle: _('Keep the arc carousel shown whenever no window overlaps its area'),
-        });
-        settings.bind('arc-persistent-mode', arcPersistSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        arcGroup.add(arcPersistSwitch);
-
-        this._addSpinRow(arcGroup, settings, 'arc-angle-step',
-            _('Arc Angle Step'), _('Degrees between cards (8-30)'), 8, 30, 1);
-        this._addSpinRow(arcGroup, settings, 'arc-card-scale',
-            _('Arc Card Scale'), _('Card size percentage (50-150)'), 50, 150, 5);
-        this._addSpinRow(arcGroup, settings, 'arc-scroll-speed',
-            _('Arc Scroll Speed'), _('Momentum-scroll speed (1-20)'), 1, 20, 1);
-        this._addSpinRow(arcGroup, settings, 'arc-hover-fan-delay',
-            _('Hover Fan Delay'), _('Milliseconds to hover a group before it fans out (0 = never, fan only on click or scroll)'), 0, 3000, 50);
-
-        const fanHoldSwitch = new Adw.SwitchRow({
-            title: _('Hold Expanded Group'),
-            subtitle: _('Keep a group expanded briefly after the pointer leaves it'),
-        });
-        settings.bind('arc-fan-hold', fanHoldSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        arcGroup.add(fanHoldSwitch);
-
-        const fanHoldRow = this._addSpinRow(arcGroup, settings, 'arc-fan-hold-delay',
-            _('Expanded Group Hold Delay'), _('Milliseconds to keep a group expanded after leaving (0 = instant)'), 0, 5000, 50);
-        fanHoldSwitch.bind_property('active', fanHoldRow, 'sensitive', GObject.BindingFlags.SYNC_CREATE);
-
-        const hideActiveSwitch = new Adw.SwitchRow({
-            title: _('Hide Active Card'),
-            subtitle: _('Hide the card or group that contains the focused window'),
-        });
-        settings.bind('arc-hide-active', hideActiveSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        arcGroup.add(hideActiveSwitch);
-
-        const keepVisibleSwitch = new Adw.SwitchRow({
-            title: _('Keep Windows Visible'),
-            subtitle: _('Keep previous windows visible when a new window opens. When off, opening a window minimizes the others so only the newest shows.'),
-        });
-        settings.bind('arc-keep-visible', keepVisibleSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        arcGroup.add(keepVisibleSwitch);
-
-        const showInOverviewSwitch = new Adw.SwitchRow({
-            title: _('Show in Overview'),
-            subtitle: _('Show the sidebar while the GNOME overview is active'),
-        });
-        settings.bind('arc-show-in-overview', showInOverviewSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        arcGroup.add(showInOverviewSwitch);
-
-        const overviewMergeSwitch = new Adw.SwitchRow({
-            title: _('Merge Apps Opened From Overview'),
-            subtitle: _('Join a new app opened from the overview to the active card/group (if any)'),
-        });
-        settings.bind('arc-overview-merge', overviewMergeSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        arcGroup.add(overviewMergeSwitch);
-
-        // Card scale/perspective are the Stack layout's own 3D card effect —
-        // Arc has its own separate 'arc-card-scale' above and no perspective tilt.
-        const cardGroup = new Adw.PreferencesGroup({ title: _('Cards'), description: _('Stack layout only') });
+        const cardGroup = new Adw.PreferencesGroup({ title: _('Cards') });
         lookPage.add(cardGroup);
-        this._bindLayoutVisibility(cardGroup, settings, 'stack');
 
         this._addSpinRow(cardGroup, settings, 'card-base-scale',
             _('Card Base Scale'), _('Default card size percentage (40-100)'), 40, 100, 5);
+        this._addSpinRow(cardGroup, settings, 'card-opacity',
+            _('Card Opacity'), _('Opacity at rest (10–100%). The hovered card reaches 100%.'), 10, 100, 1);
         this._addSpinRow(cardGroup, settings, 'perspective-angle',
             _('Perspective Angle'), _('3D rotation in degrees (0 = flat)'), 0, 45, 1);
 
         const animGroup = new Adw.PreferencesGroup({ title: _('Animation') });
         lookPage.add(animGroup);
 
-        // Slide duration is the Stack panel's own show/hide animation; Arc's
-        // card motions use their own fixed durations. Hide Delay (below) is
-        // shared — both layouts read auto-hide-delay.
-        const animDurationRow = this._addSpinRow(animGroup, settings, 'animation-duration',
+        this._addSliderRow(animGroup, settings, 'card-magnification',
+            _('Magnification'), _('How much cards and workspace titles grow on hover'), 0, 100, '%');
+        this._addSpinRow(animGroup, settings, 'animation-duration',
             _('Animation Duration'), _('Slide speed in milliseconds'), 0, 1000, 25);
-        this._bindLayoutSensitivity(animDurationRow, settings, 'stack');
         this._addSpinRow(animGroup, settings, 'auto-hide-delay',
             _('Hide Delay'), _('Delay before hiding after mouse leaves (ms)'), 100, 5000, 100);
 
@@ -408,17 +243,15 @@ export default class StageManagerPreferences extends ExtensionPreferences {
 
         // Project links — the repo URL comes from metadata.json so it stays in
         // step with what EGO shows on the extension's page.
-        const repoUrl = this.metadata.url || 'https://github.com/itsdigvijaysing/gnome-stage-manager';
+        const repoUrl = this.metadata.url || 'https://github.com/blessonkb/gnome-stage-manager';
         const linkGroup = new Adw.PreferencesGroup({
             title: _('Project'),
-            description: _('Source code, issue tracker and releases on GitHub'),
+            description: _('Stage Manager Custom on GitHub'),
         });
         aboutPage.add(linkGroup);
 
         linkGroup.add(this._addLinkRow(_('Repository'),
-            _('Browse the source, licence and changelog'), repoUrl, _('Open')));
-        linkGroup.add(this._addLinkRow(_('Report an Issue'),
-            _('Bug reports and feature requests'), `${repoUrl}/issues`, _('Open')));
+            _('Browse the source, licence and commit history'), repoUrl, _('Open')));
 
         // Logs section
         const logGroup = new Adw.PreferencesGroup({
@@ -551,26 +384,17 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         dialog.present(window);
     }
 
-    /** Grey out `widget` (a group or row) while sidebar-layout isn't `wantedLayout`. */
-    _bindLayoutSensitivity(widget, settings, wantedLayout) {
-        const update = () => {
-            widget.sensitive = settings.get_string('sidebar-layout') === wantedLayout;
-        };
-        update();
-        const id = settings.connect('changed::sidebar-layout', update);
-        widget.connect('destroy', () => settings.disconnect(id));
-    }
-
-    /** For groups that belong entirely to one layout: hide rather than grey out,
-     *  so the page only ever shows the settings that actually apply. Mixed
-     *  groups keep _bindLayoutSensitivity so their inert rows stay discoverable. */
-    _bindLayoutVisibility(widget, settings, wantedLayout) {
-        const update = () => {
-            widget.visible = settings.get_string('sidebar-layout') === wantedLayout;
-        };
-        update();
-        const id = settings.connect('changed::sidebar-layout', update);
-        widget.connect('destroy', () => settings.disconnect(id));
+    _addSliderRow(group, settings, key, title, subtitle, min, max, unit) {
+        const row = new Adw.ActionRow({ title, subtitle });
+        const slider = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, min, max, 1);
+        slider.width_request = 180;
+        slider.valign = Gtk.Align.CENTER;
+        slider.draw_value = true;
+        slider.set_format_value_func((_scale, value) => `${Math.round(value)}${unit}`);
+        settings.bind(key, slider.get_adjustment(), 'value', Gio.SettingsBindFlags.DEFAULT);
+        row.add_suffix(slider);
+        row.activatable_widget = slider;
+        group.add(row);
     }
 
     _addSpinRow(group, settings, key, title, subtitle, min, max, step) {
@@ -583,7 +407,6 @@ export default class StageManagerPreferences extends ExtensionPreferences {
         settings.bind(key, spin, 'value', Gio.SettingsBindFlags.DEFAULT);
         row.add_suffix(spin);
         group.add(row);
-        return row;
     }
 
     _addShortcutRow(group, settings, key, title, subtitle) {

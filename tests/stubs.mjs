@@ -450,7 +450,13 @@ export function resetHarness() {
     focusedWindow = null;
 }
 
+// The custom thumbnail shader is registered at import time. Offline tests never render it.
+export const GObject = { registerClass: cls => cls };
+export const Graphene = {};
+export const Cogl = {};
+
 export const Shell = {
+    GLSLEffect: class {},
     // Real Shell values; POPUP is what a menu grab puts the shell in.
     ActionMode: { NORMAL: 1, OVERVIEW: 2, POPUP: 128 },
     WindowTracker: {

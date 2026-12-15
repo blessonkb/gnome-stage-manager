@@ -1,15 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR Stage Manager contributors
-# This file is distributed under the same license as the Stage Manager package.
+# This file is distributed under the same license as the Stage Manager Custom package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Stage Manager 2.1.1\n"
-"Report-Msgid-Bugs-To: https://github.com/itsdigvijaysing/gnome-stage-manager/"
-"issues\n"
-"POT-Creation-Date: 2026-10-14 17:25+0530\n"
+"Project-Id-Version: Stage Manager Custom 2.0.4.custom.3\n"
+"Report-Msgid-Bugs-To: https://github.com/blessonkb/gnome-stage-manager\n"
+"POT-Creation-Date: 2026-12-15 22:16+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,649 +18,455 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/extension.js:1740 src/extension.js:2170
+#: src/extension.js:1580 src/extension.js:2107
 #, javascript-format
 msgid "Workspace %d"
 msgstr ""
 
-#: src/extension.js:2169
+#: src/extension.js:2106
 #, javascript-format
 msgid "Workspace %d (current)"
 msgstr ""
 
-#: src/extension.js:2178
+#: src/extension.js:2115
 #, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/extension.js:2392
+#: src/extension.js:2388
 msgid "Application"
 msgstr ""
 
-#: src/extension.js:2412
+#: src/extension.js:2408
 #, javascript-format
 msgid "%d window (minimized)"
 msgid_plural "%d windows (minimized)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/prefs.js:22
+#: src/prefs.js:21
 msgid "Behavior"
 msgstr ""
 
-#: src/prefs.js:31
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:159
-msgid "Sidebar Layout"
-msgstr ""
-
-#: src/prefs.js:32
-msgid ""
-"Stack = vertical list of cards (default). Arc = full carousel arrangement."
-msgstr ""
-
-#: src/prefs.js:45
-msgid "Stack"
-msgstr ""
-
-#: src/prefs.js:46
-msgid "Arc"
-msgstr ""
-
-#: src/prefs.js:65
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:13
+#: src/prefs.js:27
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:13
 msgid "Maximize Behaviour"
 msgstr ""
 
-#: src/prefs.js:66
+#: src/prefs.js:28
 msgid "What happens when a window is maximized"
 msgstr ""
 
-#: src/prefs.js:73
+#: src/prefs.js:35
 msgid "When a Window Is Maximized"
 msgstr ""
 
-#: src/prefs.js:74
+#: src/prefs.js:36
 msgid "Unmaximizing always returns the window, whatever this is set to"
 msgstr ""
 
-#: src/prefs.js:78
+#: src/prefs.js:40
 msgid "Do nothing"
 msgstr ""
 
-#: src/prefs.js:79
+#: src/prefs.js:41
 msgid "Move it to a new workspace"
 msgstr ""
 
-#: src/prefs.js:80
-msgid "Give it its own stage (In Stack Mode)"
+#: src/prefs.js:42
+msgid "Give it its own stage"
 msgstr ""
 
-#: src/prefs.js:95
+#: src/prefs.js:57
 msgid "Stage Manager Sidebar"
 msgstr ""
 
-#: src/prefs.js:96
+#: src/prefs.js:58
 msgid "Thumbnail cards for your inactive stages, at the screen edge"
 msgstr ""
 
-#: src/prefs.js:103
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:54
+#: src/prefs.js:63
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:54
 msgid "Auto-hide Sidebar"
 msgstr ""
 
-#: src/prefs.js:104
-msgid ""
-"Off = shown, stepping aside when a window covers it (macOS default). On = "
-"hover to reveal."
+#: src/prefs.js:64
+msgid "Off = always visible (macOS default). On = hover to reveal."
 msgstr ""
 
-#: src/prefs.js:111
+#: src/prefs.js:70
 msgid "Reserve Space for Sidebar"
 msgstr ""
 
-#: src/prefs.js:112
+#: src/prefs.js:71
 msgid ""
 "Maximized windows stop at the sidebar instead of being covered. Needs auto-"
 "hide off."
 msgstr ""
 
-#: src/prefs.js:122
+#: src/prefs.js:77
 msgid "Sidebar Content"
 msgstr ""
 
-#: src/prefs.js:123 src/prefs.js:252 src/prefs.js:360
-msgid "Stack layout only"
-msgstr ""
-
-#: src/prefs.js:129
+#: src/prefs.js:82
 msgid "Card Grouping"
 msgstr ""
 
-#: src/prefs.js:130
+#: src/prefs.js:83
 msgid ""
 "Groups = Stage Manager (swap), Apps = per-app (focus), Workspaces, All "
 "Windows"
 msgstr ""
 
-#: src/prefs.js:134
+#: src/prefs.js:87
 msgid "Groups (Stage Manager)"
 msgstr ""
 
-#: src/prefs.js:135
+#: src/prefs.js:88
 msgid "Apps (per-app focus)"
 msgstr ""
 
-#: src/prefs.js:136
+#: src/prefs.js:89
 msgid "Workspaces"
 msgstr ""
 
-#: src/prefs.js:137
+#: src/prefs.js:90
 msgid "All Windows (every workspace)"
 msgstr ""
 
-#: src/prefs.js:155
+#: src/prefs.js:108
 msgid "Show App Icons"
 msgstr ""
 
-#: src/prefs.js:156
-msgid "Display app icon below each thumbnail"
+#: src/prefs.js:109
+msgid "Display app icons overlapping the lower corner of thumbnails"
 msgstr ""
 
-#: src/prefs.js:162
+#: src/prefs.js:115
 msgid "Show Window Count Badge"
 msgstr ""
 
-#: src/prefs.js:163
+#: src/prefs.js:116
 msgid "Show number of windows on group thumbnails"
 msgstr ""
 
-#: src/prefs.js:169
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:137
+#: src/prefs.js:122
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:139
 msgid "Show Current Workspace"
 msgstr ""
 
-#: src/prefs.js:170
+#: src/prefs.js:123
 msgid "In workspace mode, also show the current workspace card"
 msgstr ""
 
-#: src/prefs.js:177
+#: src/prefs.js:130
 msgid "Smart Visibility"
 msgstr ""
 
-#: src/prefs.js:178
+#: src/prefs.js:131
 msgid "Automatically show the sidebar based on desktop state"
 msgstr ""
 
-#: src/prefs.js:183
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:72
+#: src/prefs.js:136
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:60
 msgid "Show on Empty Desktop"
 msgstr ""
 
-#: src/prefs.js:184
+#: src/prefs.js:137
 msgid ""
 "Always show sidebar when all windows on the current workspace are minimized"
 msgstr ""
 
-#: src/prefs.js:191
-msgid "Hide When a Window Covers It"
-msgstr ""
-
-#: src/prefs.js:192
-msgid ""
-"The sidebar slides out while a window sits under it, so that window stays "
-"clickable. Reveal it from the screen edge."
-msgstr ""
-
-#: src/prefs.js:199
-msgid "Park Stage on Desktop Click"
-msgstr ""
-
-#: src/prefs.js:200
-msgid ""
-"Clicking the empty desktop minimizes the current stage into one card (Groups "
-"mode)"
-msgstr ""
-
-#: src/prefs.js:208
+#: src/prefs.js:144
 msgid "Shortcuts"
 msgstr ""
 
-#: src/prefs.js:209
+#: src/prefs.js:145
 msgid ""
 "No shortcut is set by default. Click Set to choose one — it takes effect "
 "immediately, no restart needed."
 msgstr ""
 
-#: src/prefs.js:214
+#: src/prefs.js:150
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: src/prefs.js:215
+#: src/prefs.js:151
 msgid "Reveal or hide the sidebar without moving the mouse to the screen edge"
 msgstr ""
 
-#: src/prefs.js:217
-msgid "Show Desktop"
-msgstr ""
-
-#: src/prefs.js:218
-msgid ""
-"Reveal the wallpaper by parking the current stage or minimizing every window"
-msgstr ""
-
-#: src/prefs.js:220
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:282
-msgid "Arc: Next Card"
-msgstr ""
-
-#: src/prefs.js:220
-msgid "Move the arc carousel to the next card"
-msgstr ""
-
-#: src/prefs.js:222
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:288
-msgid "Arc: Previous Card"
-msgstr ""
-
-#: src/prefs.js:222
-msgid "Move the arc carousel to the previous card"
-msgstr ""
-
-#: src/prefs.js:224
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:294
-msgid "Arc: Activate Card"
-msgstr ""
-
-#: src/prefs.js:224
-msgid "Activate the front card of the arc carousel"
-msgstr ""
-
-#: src/prefs.js:226
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:300
-msgid "Arc: Close Front Window"
-msgstr ""
-
-#: src/prefs.js:226
-msgid "Close the front window of the arc carousel's front card"
-msgstr ""
-
-#: src/prefs.js:230
+#: src/prefs.js:155
 msgid "Appearance"
 msgstr ""
 
-#: src/prefs.js:235
+#: src/prefs.js:160
 msgid "Dimensions"
 msgstr ""
 
-#: src/prefs.js:239
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:41
-msgid "Sidebar Width"
+#: src/prefs.js:164
+msgid "Card Size"
 msgstr ""
 
-#: src/prefs.js:239
-msgid "Width in pixels"
+#: src/prefs.js:164
+msgid "Adjusts the sidebar width and scales all cards proportionally"
 msgstr ""
 
-#: src/prefs.js:241
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:92
+#: src/prefs.js:166
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:80
 msgid "Edge Trigger Width"
 msgstr ""
 
-#: src/prefs.js:241
+#: src/prefs.js:166
 msgid "Hot zone at screen edge (pixels)"
 msgstr ""
 
-#: src/prefs.js:243
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:99
+#: src/prefs.js:168
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:87
 msgid "Edge Trigger Delay"
 msgstr ""
 
-#: src/prefs.js:244
+#: src/prefs.js:169
 msgid ""
 "Pointer must rest on the edge this long before the sidebar opens (ms, 0 = "
 "instant)"
 msgstr ""
 
-#: src/prefs.js:251
+#: src/prefs.js:173
 msgid "Stack Layout"
 msgstr ""
 
-#: src/prefs.js:258 src/prefs.js:285
+#: src/prefs.js:178
 msgid "Panel Position"
 msgstr ""
 
-#: src/prefs.js:259
+#: src/prefs.js:179
 msgid ""
 "Screen edge the stack sidebar attaches to. Bottom lays the cards out as a "
 "horizontal strip."
 msgstr ""
 
-#: src/prefs.js:262 src/prefs.js:289
+#: src/prefs.js:182
 msgid "Left"
 msgstr ""
 
-#: src/prefs.js:262 src/prefs.js:289
+#: src/prefs.js:182
 msgid "Right"
 msgstr ""
 
-#: src/prefs.js:262 src/prefs.js:289
+#: src/prefs.js:182
 msgid "Bottom"
 msgstr ""
 
-#: src/prefs.js:278
-msgid "Arc Layout"
-msgstr ""
-
-#: src/prefs.js:279
-msgid "Arc layout only"
-msgstr ""
-
-#: src/prefs.js:286
-msgid "Screen edge the arc carousel attaches to"
-msgstr ""
-
-#: src/prefs.js:304
-msgid "Persistent Mode"
-msgstr ""
-
-#: src/prefs.js:305
-msgid "Keep the arc carousel shown whenever no window overlaps its area"
-msgstr ""
-
-#: src/prefs.js:311
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:166
-msgid "Arc Angle Step"
-msgstr ""
-
-#: src/prefs.js:311
-msgid "Degrees between cards (8-30)"
-msgstr ""
-
-#: src/prefs.js:313
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:207
-msgid "Arc Card Scale"
-msgstr ""
-
-#: src/prefs.js:313
-msgid "Card size percentage (50-150)"
-msgstr ""
-
-#: src/prefs.js:315
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:214
-msgid "Arc Scroll Speed"
-msgstr ""
-
-#: src/prefs.js:315
-msgid "Momentum-scroll speed (1-20)"
-msgstr ""
-
-#: src/prefs.js:317
-msgid "Hover Fan Delay"
-msgstr ""
-
-#: src/prefs.js:317
-msgid ""
-"Milliseconds to hover a group before it fans out (0 = never, fan only on "
-"click or scroll)"
-msgstr ""
-
-#: src/prefs.js:320
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:227
-msgid "Hold Expanded Group"
-msgstr ""
-
-#: src/prefs.js:321
-msgid "Keep a group expanded briefly after the pointer leaves it"
-msgstr ""
-
-#: src/prefs.js:327
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:234
-msgid "Expanded Group Hold Delay"
-msgstr ""
-
-#: src/prefs.js:327
-msgid "Milliseconds to keep a group expanded after leaving (0 = instant)"
-msgstr ""
-
-#: src/prefs.js:331
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:240
-msgid "Hide Active Card"
-msgstr ""
-
-#: src/prefs.js:332
-msgid "Hide the card or group that contains the focused window"
-msgstr ""
-
-#: src/prefs.js:338
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:246
-msgid "Keep Windows Visible"
-msgstr ""
-
-#: src/prefs.js:339
-msgid ""
-"Keep previous windows visible when a new window opens. When off, opening a "
-"window minimizes the others so only the newest shows."
-msgstr ""
-
-#: src/prefs.js:345
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:252
-msgid "Show in Overview"
-msgstr ""
-
-#: src/prefs.js:346
-msgid "Show the sidebar while the GNOME overview is active"
-msgstr ""
-
-#: src/prefs.js:352
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:258
-msgid "Merge Apps Opened From Overview"
-msgstr ""
-
-#: src/prefs.js:353
-msgid ""
-"Join a new app opened from the overview to the active card/group (if any)"
-msgstr ""
-
-#: src/prefs.js:360
+#: src/prefs.js:196
 msgid "Cards"
 msgstr ""
 
-#: src/prefs.js:365
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:118
+#: src/prefs.js:200
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:106
 msgid "Card Base Scale"
 msgstr ""
 
-#: src/prefs.js:365
+#: src/prefs.js:200
 msgid "Default card size percentage (40-100)"
 msgstr ""
 
-#: src/prefs.js:367
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:125
+#: src/prefs.js:202
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:120
+msgid "Card Opacity"
+msgstr ""
+
+#: src/prefs.js:202
+msgid "Opacity at rest (10–100%). The hovered card reaches 100%."
+msgstr ""
+
+#: src/prefs.js:204
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:127
 msgid "Perspective Angle"
 msgstr ""
 
-#: src/prefs.js:367
+#: src/prefs.js:204
 msgid "3D rotation in degrees (0 = flat)"
 msgstr ""
 
-#: src/prefs.js:369
+#: src/prefs.js:206
 msgid "Animation"
 msgstr ""
 
-#: src/prefs.js:376
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:48
+#: src/prefs.js:210
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:113
+msgid "Magnification"
+msgstr ""
+
+#: src/prefs.js:210
+msgid "How much cards and workspace titles grow on hover"
+msgstr ""
+
+#: src/prefs.js:212
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:48
 msgid "Animation Duration"
 msgstr ""
 
-#: src/prefs.js:376
+#: src/prefs.js:212
 msgid "Slide speed in milliseconds"
 msgstr ""
 
-#: src/prefs.js:379
+#: src/prefs.js:214
 msgid "Hide Delay"
 msgstr ""
 
-#: src/prefs.js:379
+#: src/prefs.js:214
 msgid "Delay before hiding after mouse leaves (ms)"
 msgstr ""
 
-#: src/prefs.js:383
+#: src/prefs.js:218
 msgid "About"
 msgstr ""
 
-#: src/prefs.js:388
+#: src/prefs.js:223
 msgid "Stage Manager"
 msgstr ""
 
-#: src/prefs.js:392
+#: src/prefs.js:227
 msgid "Version"
 msgstr ""
 
-#: src/prefs.js:398
+#: src/prefs.js:233
 msgid "GNOME Shell"
 msgstr ""
 
-#: src/prefs.js:404
+#: src/prefs.js:239
 msgid "Session Type"
 msgstr ""
 
-#: src/prefs.js:405 src/prefs.js:672
+#: src/prefs.js:240 src/prefs.js:495
 msgid "unknown"
 msgstr ""
 
-#: src/prefs.js:413
+#: src/prefs.js:248
 msgid "Project"
 msgstr ""
 
-#: src/prefs.js:414
-msgid "Source code, issue tracker and releases on GitHub"
+#: src/prefs.js:249
+msgid "Stage Manager Custom on GitHub"
 msgstr ""
 
-#: src/prefs.js:418
+#: src/prefs.js:253
 msgid "Repository"
 msgstr ""
 
-#: src/prefs.js:419
-msgid "Browse the source, licence and changelog"
+#: src/prefs.js:254
+msgid "Browse the source, licence and commit history"
 msgstr ""
 
-#: src/prefs.js:419 src/prefs.js:421
+#: src/prefs.js:254
 msgid "Open"
 msgstr ""
 
-#: src/prefs.js:420
-msgid "Report an Issue"
-msgstr ""
-
-#: src/prefs.js:421
-msgid "Bug reports and feature requests"
-msgstr ""
-
-#: src/prefs.js:425
+#: src/prefs.js:258
 msgid "Extension Logs"
 msgstr ""
 
-#: src/prefs.js:426
+#: src/prefs.js:259
 msgid "Recent errors from this extension (for bug reports)"
 msgstr ""
 
-#: src/prefs.js:431
+#: src/prefs.js:264
 msgid "Show Logs"
 msgstr ""
 
-#: src/prefs.js:432
+#: src/prefs.js:265
 msgid "The journal is read only when you ask for it"
 msgstr ""
 
-#: src/prefs.js:435 src/prefs.js:497
+#: src/prefs.js:268 src/prefs.js:330
 msgid "Show"
 msgstr ""
 
-#: src/prefs.js:462
+#: src/prefs.js:295
 msgid "Press Refresh to load recent log messages."
 msgstr ""
 
-#: src/prefs.js:465
+#: src/prefs.js:298
 msgid "Refresh Logs"
 msgstr ""
 
-#: src/prefs.js:467
+#: src/prefs.js:300
 msgid "Refresh"
 msgstr ""
 
-#: src/prefs.js:475
+#: src/prefs.js:308
 msgid "Copy Logs"
 msgstr ""
 
-#: src/prefs.js:477
+#: src/prefs.js:310
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: src/prefs.js:497
+#: src/prefs.js:330
 msgid "Hide"
 msgstr ""
 
-#: src/prefs.js:503 src/prefs.js:513 src/prefs.js:541
+#: src/prefs.js:336 src/prefs.js:346 src/prefs.js:374
 msgid "Reset"
 msgstr ""
 
-#: src/prefs.js:504
+#: src/prefs.js:337
 msgid "Return every Stage Manager preference to its default"
 msgstr ""
 
-#: src/prefs.js:509
+#: src/prefs.js:342
 msgid "Reset All Settings"
 msgstr ""
 
-#: src/prefs.js:510
+#: src/prefs.js:343
 msgid "Layout, sidebar, cards, shortcuts and merged groups"
 msgstr ""
 
-#: src/prefs.js:537
+#: src/prefs.js:370
 msgid "Reset All Settings?"
 msgstr ""
 
-#: src/prefs.js:538
+#: src/prefs.js:371
 msgid ""
 "Every preference returns to its default, including merged groups and "
 "keyboard shortcuts. This cannot be undone."
 msgstr ""
 
-#: src/prefs.js:540 src/prefs.js:637
+#: src/prefs.js:373 src/prefs.js:460
 msgid "Cancel"
 msgstr ""
 
-#: src/prefs.js:593
+#: src/prefs.js:416
 msgid "Disabled"
 msgstr ""
 
-#: src/prefs.js:605
+#: src/prefs.js:428
 msgid "Set"
 msgstr ""
 
-#: src/prefs.js:613
+#: src/prefs.js:436
 msgid "Clear shortcut"
 msgstr ""
 
-#: src/prefs.js:628 src/prefs.js:634
+#: src/prefs.js:451 src/prefs.js:457
 msgid "Press shortcut"
 msgstr ""
 
-#: src/prefs.js:629 src/prefs.js:635
+#: src/prefs.js:452 src/prefs.js:458
 msgid "Press the key combination you want to use, or Escape to cancel."
 msgstr ""
 
-#: src/prefs.js:688
+#: src/prefs.js:511
 msgid "Could not load logs. Run manually:"
 msgstr ""
 
-#: src/prefs.js:697
+#: src/prefs.js:520
 msgid "No recent logs found."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:14
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:14
 msgid ""
 "What happens when a window is maximized. \"none\" leaves it in place; "
 "\"workspace\" moves it to a new empty workspace; \"stage\" gives it a stage "
@@ -669,104 +474,84 @@ msgid ""
 "Unmaximizing always returns the window, whatever this is set to now."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:21
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:21
 msgid "Enable Maximize to Workspace (deprecated)"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:22
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:29
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:22
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:29
 msgid ""
 "Deprecated, replaced by maximize-behavior. Read only to migrate an existing "
 "setting."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:28
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:28
 msgid "Enable Maximize to New Stage (deprecated)"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:34
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:34
 msgid "Maximize Settings Migrated"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:35
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:35
 msgid ""
 "Internal. Set once the two deprecated maximize switches have been folded "
 "into maximize-behavior, so the migration never runs twice."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:42
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:41
+msgid "Sidebar Width"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:42
 msgid "Width of the stage manager sidebar in pixels."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:49
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:49
 msgid "Duration of sidebar show/hide animations in milliseconds."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:55
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:55
 msgid ""
-"When off (default): the sidebar stays visible, except that it steps aside "
-"while a window covers its area (see sidebar-hide-when-covered). When on: the "
-"sidebar stays off screen and is revealed by moving the pointer to the screen "
-"edge it is attached to."
+"When off (default): the sidebar stays visible, drawn over your windows; the "
+"empty space around the cards passes clicks through to whatever is "
+"underneath. When on: the sidebar stays off screen and is revealed by moving "
+"the pointer to the screen edge it is attached to."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:60
-msgid "Hide the Sidebar When a Window Covers It"
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:61
-msgid ""
-"With auto-hide off, the sidebar slides out of the way while a window "
-"overlaps its area, so that window stays fully clickable, and comes back once "
-"the area is clear, the way macOS Stage Manager does. Move the pointer to the "
-"screen edge to reveal it meanwhile. Has no effect while space is reserved "
-"for the sidebar, since windows then never cover it."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:66
-msgid "Park the Stage on Desktop Click"
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:67
-msgid ""
-"In Groups mode, clicking the empty desktop minimizes the current stage into "
-"a single card and reveals the wallpaper, as clicking the wallpaper does on "
-"macOS."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:73
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:61
 msgid ""
 "When enabled, always show the sidebar when all windows on the current "
 "workspace are minimized (desktop is empty). Auto-hide resumes once the user "
 "interacts with a card and windows become visible again."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:78
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:66
 msgid "Reserve Space for the Sidebar"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:79
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:67
 msgid ""
 "Shrink the work area so maximized windows stop underneath the sidebar "
 "instead of being covered by it, the way macOS shifts the stage across. Only "
 "applies when auto-hide is off, because a reserved strut cannot animate."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:85
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:73
 msgid "Auto-hide Delay"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:86
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:74
 msgid ""
 "Delay in milliseconds before hiding the sidebar after the pointer leaves."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:93
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:81
 msgid ""
 "Width of the invisible hot zone at the screen edge to trigger the sidebar."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:100
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:88
 msgid ""
 "How long in milliseconds the pointer must rest on the screen edge before the "
 "sidebar appears. Stops the sidebar opening when you brush past the edge on "
@@ -774,210 +559,193 @@ msgid ""
 "to open instantly."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:105
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:93
 msgid "Show Application Icons"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:106
-msgid "Show application icons below window thumbnails in the sidebar."
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:94
+msgid ""
+"Show application icons overlapping the lower corner of window thumbnails."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:111
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:99
 msgid "Sidebar Mode"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:112
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:100
 msgid ""
 "What to show in sidebar cards. 'groups' = stage manager (swap groups), "
 "'apps' = per-app (just focus), 'workspaces' = other workspaces, 'all-"
 "windows' = every window on every workspace (click to activate)."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:119
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:107
 msgid ""
 "Default card scale percentage (40-100). Cards grow on hover with a bell "
 "curve effect."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:126
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:114
+msgid ""
+"How much of the available hover zoom to use for cards and workspace headings."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:121
+msgid ""
+"Opacity of idle Stack cards as a percentage. The hovered card reaches full "
+"opacity."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:128
 msgid "Y-axis rotation in degrees for the 3D perspective effect on cards."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:131
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:133
 msgid "Show Group Window Count"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:132
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:134
 msgid ""
 "Show a window count badge on thumbnails when a group has multiple windows."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:138
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:140
 msgid "In workspace mode, also show the current workspace card in the sidebar."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:143
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:145
 msgid "Toggle Sidebar Shortcut"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:144
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:146
 msgid ""
 "Keyboard shortcut to toggle the stage sidebar visibility. Empty array means "
 "no shortcut is bound."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:149
-msgid "Show Desktop Shortcut"
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:155
+msgid "Sidebar Layout"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:150
-msgid ""
-"Keyboard shortcut to reveal the desktop by parking the current stage (Stack, "
-"groups mode) or minimizing every window (other modes and the Arc layout). "
-"Empty array means no shortcut is bound."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:160
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:156
 msgid ""
 "Vertical stack (default) or a full carousel arc layout — see arc-panel-"
 "position for which edge it attaches to."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:167
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:162
+msgid "Arc Angle Step"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:163
 msgid ""
 "Degrees between adjacent cards when sidebar-layout is 'arc'. Smaller values "
 "show more cards at once."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:172
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:168
 msgid "App Merge Map (internal)"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:173
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:169
 msgid ""
 "Internal JSON map of appId to merge-group key, used by the 'apps' sidebar-"
 "mode's drag-to-merge feature. Not intended for manual editing."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:183
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:179
 msgid "Stack Panel Position"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:184
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:180
 msgid ""
 "Screen edge the Stack sidebar is attached to. On \"bottom\" the cards lay "
 "out as a horizontal strip and sidebar-width becomes the strip's height."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:194
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:190
 msgid "Arc Panel Position"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:195
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:191
 msgid "Screen edge the arc sidebar carousel is attached to."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:200
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:196
 msgid "Arc Persistent Mode"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:201
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:197
 msgid ""
 "Keep the arc sidebar shown whenever no window overlaps its area, instead of "
 "only on hover."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:208
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:203
+msgid "Arc Card Scale"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:204
 msgid "Card size percentage for the arc sidebar carousel."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:215
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:210
+msgid "Arc Scroll Speed"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:211
 msgid "Momentum-scroll speed for the arc sidebar carousel."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:221
-msgid "Arc Hover Fan Delay"
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:216
+msgid "Arc Merge Map (internal)"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:222
-msgid ""
-"How long (milliseconds) the pointer must rest on a group before its windows "
-"fan out in the sidebar. Clicking a group always switches to it instead, so "
-"this is the only way to peek inside one. 0 disables hover fan-out."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:228
-msgid ""
-"When enabled, a group expanded on hover or click stays expanded for the hold "
-"delay after the pointer leaves, before collapsing. When disabled, it "
-"collapses immediately."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:235
-msgid ""
-"How long (milliseconds) an expanded group stays expanded after the pointer "
-"leaves it, when the hold toggle is enabled."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:241
-msgid ""
-"Hide the card (or group) that contains the currently focused window from the "
-"arc sidebar."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:247
-msgid ""
-"Keep previous windows visible when a new window opens (windows stack). When "
-"disabled, opening a new window minimizes the others so only the newest "
-"window is shown."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:253
-msgid ""
-"Show the arc sidebar while the GNOME overview is active. When disabled, the "
-"sidebar hides during the overview."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:259
-msgid ""
-"When an application is opened from the overview and an active card/group "
-"exists, join the new window to that active group instead of giving it its "
-"own card."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:267
-msgid "Arc Merge Map (deprecated)"
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:268
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:217
 msgid ""
 "Internal JSON map of appId to merge-group key for the arc sidebar's drag-to-"
 "merge gesture. Not intended for manual editing."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:276
-msgid "Arc Order Map (deprecated)"
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:222
+msgid "Arc Order Map (internal)"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:277
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:223
 msgid ""
 "Internal JSON map of merge-group key to display order for the arc sidebar's "
 "drag-to-reorder gesture. Not intended for manual editing."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:283
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:228
+msgid "Arc: Next Card"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:229
 msgid "Keyboard shortcut to move the arc carousel to the next card."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:289
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:234
+msgid "Arc: Previous Card"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:235
 msgid "Keyboard shortcut to move the arc carousel to the previous card."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:295
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:240
+msgid "Arc: Activate Card"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:241
 msgid "Keyboard shortcut to activate the front card of the arc carousel."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.stage-manager.gschema.xml:301
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:246
+msgid "Arc: Close Front Window"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.stage-manager-custom.gschema.xml:247
 msgid ""
 "Keyboard shortcut to close the front window of the arc carousel's front card."
 msgstr ""

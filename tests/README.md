@@ -1,42 +1,7 @@
-# Tests
+# Offline tests
 
-GNOME Shell extensions can't be loaded outside a running shell, but most of the
-bugs in this one were never in the rendering code; they were in the group state
-machine, the workspace bookkeeping and the show/hide state. That part is plain
-JavaScript, so it can be exercised offline.
+Run `make test` with Node.js. The custom checks exercise thumbnail proportions, size limits, opacity and the order of cards after switching windows.
 
-`build.mjs` copies the **real** `src/extension.js`, redirects its seven `gi://`
-and `resource:///` imports to `stubs.mjs`, and re-exports the internal classes.
-The copy is regenerated on every run, so these tests always run against the
-live source rather than a fork of it.
+Use `make test-upstream` to check compatibility with the inherited 2.1.1 suite. This comparison has known failures on the custom build. It assumes different card geometry, layout controls and window handling. To run that suite against its matching version, use a separate checkout of [7bb5942](https://github.com/blessonkb/gnome-stage-manager/tree/7bb5942e207df4553e5b9b740e3505d713ec9182) and run `make test` there.
 
-```bash
-make test          # or: node tests/build.mjs && node tests/run.mjs
-```
-
-Requires `node` (any version with ESM + `node:assert/strict`). Exits non-zero on
-failure.
-
-## What the stubs model
-
-Two details matter, because getting them wrong makes tests pass for the wrong
-reasons:
-
-- **A controllable clock.** `GLib.timeout_add` / `source_remove` run against a
-  fake `now`, so a test decides exactly when a timer fires. Timing-dependent
-  bugs are otherwise untestable.
-- **Deferred window signals.** The compositor delivers `minimize` /
-  `unminimize` asynchronously. `FakeWindow` flips its state immediately but
-  *queues* the signal until the test calls `deliver()`. Emitting synchronously
-  would hide exactly the swap races worth testing.
-
-Handlers and timers are reset between tests; a `MaximizeToWorkspace` left
-connected by a failed assertion would otherwise also handle the next test's
-events.
-
-## What is not covered
-
-Anything that needs real Clutter: actor layout, hit-testing, event bubbling,
-window clones. Those still need the manual pass in `CLAUDE.md`: install, log
-out/in, watch `journalctl --user -f -o cat /usr/bin/gnome-shell`, and toggle the
-extension off/on to confirm `disable()` runs clean.
+For a visual check in GNOME Shell, open a maximized window and a small window. In All Windows mode, select the small window and check that it keeps its position and size. The previous window should appear last in its workspace section. Move the pointer across the cards and check that icons stay upright and magnification follows the pointer.
