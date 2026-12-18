@@ -2,6 +2,7 @@
  * Stage Manager — macOS-style window grouping sidebar for GNOME Shell (46+, ESM).
  */
 
+import Gio from 'gi://Gio';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
@@ -40,6 +41,7 @@ const CARD_HOVER_OPACITY = 255;   // fully opaque at the centre of the bell curv
 // Fallback stills are full-resolution textures, so only a handful are kept.
 const MAX_SNAPSHOTS = 8;
 const KEYBIND_NAME = 'toggle-sidebar';
+const WORKSPACE_NAMES_KEY = 'workspace-names';
 const APP_DRAG_THRESHOLD = 18;    // logical px — past this, a press+release is a drag, not a click
 // Last-resort geometry when the compositor reports no monitor at all (see _getMon).
 const MON_FALLBACK = { x: 0, y: 0, width: 1920, height: 1080, index: 0 };
@@ -272,9 +274,15 @@ class MaximizeToWorkspace {
 
 // ─── StageSidebar ───────────────────────────────────────────────────────────
 
+function _workspaceName(settings, index) {
+    return settings?.get_strv(WORKSPACE_NAMES_KEY)[index] ||
+        _('Workspace %d').replace('%d', `${index + 1}`);
+}
+
 class StageSidebar {
-    constructor(settings) {
+    constructor(settings, workspaceSettings = null) {
         this._settings = settings;
+        this._workspaceSettings = workspaceSettings;
         this._sigSources = new Set();      // persistent signal sources (cleared in disable)
         this._cardSigSources = new Set();  // per-card signal sources (cleared each refresh)
         this._cards = [];
@@ -1475,6 +1483,8 @@ class StageSidebar {
             this._settings.get_boolean('show-app-icons') ? 1 : 0,
             this._settings.get_boolean('show-group-count') ? 1 : 0,
         ];
+        if ((mode === 'workspaces' || mode === 'all-windows') && this._workspaceSettings)
+            parts.push(JSON.stringify(this._workspaceSettings.get_strv(WORKSPACE_NAMES_KEY)));
 
         // A resize can change both dimensions without changing the aspect ratio.
         const size = win => {
@@ -1559,8 +1569,9 @@ class StageSidebar {
             sections.push({ index: i, wins });
         }
 
+        const names = this._workspaceSettings?.get_strv(WORKSPACE_NAMES_KEY) ?? [];
         for (const { index, wins } of sections) {
-            if (sections.length > 1)
+            if (sections.length > 1 || names[index])
                 this._addWorkspaceHeader(index);
 
             for (const win of wins) {
@@ -1577,7 +1588,7 @@ class StageSidebar {
         if (this._VERTICAL) card.x_align = Clutter.ActorAlign.FILL;
         const thumb = new St.Widget({ x_align: this._stackAlignment });
         const label = new St.Label({
-            text: _('Workspace %d').replace('%d', `${wsIndex + 1}`),
+            text: _workspaceName(this._workspaceSettings, wsIndex),
             style_class: this._cls('stage-ws-header'),
         });
         thumb.add_child(label);
@@ -2100,13 +2111,9 @@ class StageSidebar {
         card.add_child(thumb);
         card._thumb = thumb;
 
-        // %d is substituted rather than interpolated so translators keep control
-        // of word order.
-        const wsName = isCurrent
-            ? _('Workspace %d (current)').replace('%d', `${wsIndex + 1}`)
-            : _('Workspace %d').replace('%d', `${wsIndex + 1}`);
+        const wsName = _workspaceName(this._workspaceSettings, wsIndex);
         card.add_child(new St.Label({
-            text: wsName,
+            text: isCurrent ? _('%s (current)').replace('%s', () => wsName) : wsName,
             x_align: Clutter.ActorAlign.CENTER,
             style_class: this._cls(isCurrent ? 'stage-ws-label-current' : 'stage-ws-label'),
         }));
@@ -3583,11 +3590,132 @@ export default class StageManagerExtension extends Extension {
     enable() {
         this._sigSources = new Set();
         this._settings = this.getSettings();
+        this._workspaceSettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.wm.preferences' });
         this._migrateMaximize();
         this._max = new MaximizeToWorkspace(this._settings);
         this._max.enable();
         this._buildActiveSidebar();
+        this._addOverviewWorkspaceName();
+        this._sig(this._workspaceSettings, `changed::${WORKSPACE_NAMES_KEY}`, () => {
+            if (this._side instanceof StageSidebar)
+                this._side._scheduleRefresh();
+        });
         this._sig(this._settings, 'changed::sidebar-layout', () => this._swapSidebar());
+    }
+
+    _addOverviewWorkspaceName() {
+        // Let the overview's search container allocate space for the name.
+        const controls = Main.overview?._overview?.controls;
+        const search = controls?.searchEntry;
+        const searchBin = search?.get_parent();
+        if (!(searchBin instanceof St.Bin) || searchBin.child !== search)
+            return;
+
+        const column = new St.BoxLayout({ style_class: 'stage-overview-workspace-column' });
+        if ('orientation' in St.BoxLayout.prototype)
+            column.orientation = Clutter.Orientation.VERTICAL;
+        else
+            column.vertical = true;
+        const row = new St.BoxLayout({
+            style_class: 'stage-overview-workspace',
+            x_align: Clutter.ActorAlign.CENTER,
+        });
+        const label = new St.Label({
+            style_class: 'stage-overview-workspace-name',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        const entry = new St.Entry({
+            style_class: 'stage-overview-workspace-entry',
+            hint_text: _('Workspace name'),
+            accessible_name: _('Workspace name'),
+            can_focus: true,
+            visible: false,
+        });
+        const icon = new St.Icon({ icon_name: 'document-edit-symbolic', icon_size: 14 });
+        const button = new St.Button({
+            style_class: 'button stage-overview-workspace-edit',
+            accessible_name: _('Rename workspace'),
+            can_focus: true,
+            child: icon,
+        });
+        row.add_child(label);
+        row.add_child(entry);
+        row.add_child(button);
+        searchBin.set_child(null);
+        column.add_child(search);
+        column.add_child(row);
+        searchBin.set_child(column);
+        this._removeOverviewWorkspaceName = () => {
+            if (searchBin.child === column) {
+                column.remove_child(search);
+                searchBin.set_child(search);
+            }
+            column.destroy();
+        };
+
+        const manager = global.workspace_manager;
+        let editing = null;
+        const stopEditing = () => {
+            editing = null;
+            entry.hide();
+            label.show();
+            icon.icon_name = 'document-edit-symbolic';
+            button.accessible_name = _('Rename workspace');
+        };
+        const syncName = () => {
+            label.text = _workspaceName(this._workspaceSettings, manager.get_active_workspace_index());
+        };
+        const saveName = () => {
+            if (editing !== manager.get_active_workspace())
+                return;
+            const index = editing.index();
+            const names = this._workspaceSettings.get_strv(WORKSPACE_NAMES_KEY);
+            while (names.length <= index)
+                names.push('');
+            names[index] = entry.get_text().trim();
+            if (!this._workspaceSettings.set_strv(WORKSPACE_NAMES_KEY, names))
+                return;
+            button.grab_key_focus();
+            stopEditing();
+        };
+        button.connect('clicked', () => {
+            if (editing) {
+                saveName();
+                return;
+            }
+            editing = manager.get_active_workspace();
+            entry.set_text(label.text);
+            label.hide();
+            entry.show();
+            icon.icon_name = 'emblem-ok-symbolic';
+            button.accessible_name = _('Save workspace name');
+            entry.clutter_text.grab_key_focus();
+            entry.clutter_text.set_selection(0, -1);
+        });
+        entry.clutter_text.connect('activate', saveName);
+        entry.clutter_text.connect('key-press-event', (_actor, event) => {
+            if (event.get_key_symbol() !== Clutter.KEY_Escape)
+                return Clutter.EVENT_PROPAGATE;
+            button.grab_key_focus();
+            stopEditing();
+            return Clutter.EVENT_STOP;
+        });
+        this._sig(manager, 'active-workspace-changed', () => {
+            stopEditing();
+            syncName();
+        });
+        this._sig(manager, 'workspaces-reordered', syncName);
+        this._sig(this._workspaceSettings, `changed::${WORKSPACE_NAMES_KEY}`, syncName);
+        this._sig(Main.overview, 'hiding', stopEditing);
+        const syncVisibility = () => {
+            row.visible = !controls._searchController.searchActive && !controls.dash.showAppsButton.checked;
+            if (!row.visible)
+                stopEditing();
+        };
+        this._sig(controls._searchController, 'notify::search-active', syncVisibility);
+        this._sig(controls.dash.showAppsButton, 'notify::checked', syncVisibility);
+        syncName();
+        syncVisibility();
     }
 
     /** Fold the two deprecated maximize switches into maximize-behavior once.
@@ -3608,7 +3736,7 @@ export default class StageManagerExtension extends Extension {
 
     _buildActiveSidebar() {
         const arc = this._settings.get_string('sidebar-layout') === 'arc';
-        this._side = arc ? new ArcSidebar(this._settings) : new StageSidebar(this._settings);
+        this._side = arc ? new ArcSidebar(this._settings) : new StageSidebar(this._settings, this._workspaceSettings);
         this._side.enable();
     }
 
@@ -3626,6 +3754,9 @@ export default class StageManagerExtension extends Extension {
         this._max = null;
         this._sigSources.forEach(o => o.disconnectObject(this));
         this._sigSources.clear();
+        this._removeOverviewWorkspaceName?.();
+        this._removeOverviewWorkspaceName = null;
+        this._workspaceSettings = null;
         this._settings = null;
     }
 }

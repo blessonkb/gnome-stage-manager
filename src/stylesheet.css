@@ -74,9 +74,6 @@ StScrollBar StButton#vhandle:hover {
 /* ─── Misc card chrome ──────────────────────────────────────────── */
 
 .stage-app-badge {
-    background-color: rgba(24, 26, 32, 0.72);
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
     padding: 2px;
     spacing: 4px;
 }
@@ -115,6 +112,24 @@ StScrollBar StButton#vhandle:hover {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
     font-size: 15px;
     font-weight: bold;
+}
+
+.stage-overview-workspace-column,
+.stage-overview-workspace {
+    spacing: 6px;
+}
+
+.stage-overview-workspace-name {
+    max-width: 240px;
+    font-weight: bold;
+}
+
+.stage-overview-workspace-entry {
+    width: 240px;
+}
+
+.stage-overview-workspace-edit.button {
+    padding: 4px 6px;
 }
 
 /* Shown when more stages exist than the sidebar draws. */

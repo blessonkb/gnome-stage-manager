@@ -454,6 +454,7 @@ export function resetHarness() {
 export const GObject = { registerClass: cls => cls };
 export const Graphene = {};
 export const Cogl = {};
+export const Gio = {};
 
 export const Shell = {
     GLSLEffect: class {},

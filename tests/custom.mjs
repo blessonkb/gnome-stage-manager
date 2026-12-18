@@ -4,7 +4,8 @@ import { FakeWindow, installGlobals, makeSettings, setFocus, wsm } from './stubs
 installGlobals();
 const { StageSidebar } = await import('./ext-under-test.mjs');
 const settings = makeSettings({ 'sidebar-width': 220, 'card-opacity': 80 });
-const sidebar = new StageSidebar(settings);
+const workspaceSettings = makeSettings({ 'workspace-names': [] });
+const sidebar = new StageSidebar(settings, workspaceSettings);
 const area = { width: 1920, height: 1040 };
 function preview(frame) {
     return sidebar._thumbSize(1, {
@@ -31,4 +32,9 @@ sidebar._box = { add_child() {} };
 sidebar._makeWindowCard = win => win;
 sidebar._refreshAllWindows(new Map([[first, {index: 0}], [second, {index: 1}]]));
 assert.deepEqual(sidebar._cards, [first, second, outgoing]);
-console.log('Passed custom preview sizing, opacity and window ordering checks.');
+workspaceSettings.set('workspace-names', ['IVMS']);
+const headings = [];
+sidebar._addWorkspaceHeader = index => headings.push(index);
+sidebar._refreshAllWindows(new Map());
+assert.deepEqual(headings, [0], 'A named workspace should have a heading even when it is the only section');
+console.log('Passed custom preview sizing, opacity, window ordering and workspace heading checks.');
