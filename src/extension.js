@@ -20,7 +20,7 @@ import { Extension, gettext as _, ngettext } from 'resource:///org/gnome/shell/e
 // every user-facing "pixel" setting) is multiplied by scale_factor before use.
 const THUMB_W = 170;   // reference width: sets the fan-out ratio and fallback aspect
 const THUMB_H = 110;
-const ICON_SIZE = 28;
+const ICON_SIZE = 36;
 const MAX_GROUPS = 8;
 const BELL_SIGMA = 0.9;   // tight: only 1-2 neighbors affected
 const MAX_STACK = 3;
@@ -2063,7 +2063,7 @@ class StageSidebar {
         const edge = 2;
         const spacing = 4;
         const available = Math.min(width, height) * this._BASE_SCALE;
-        const iconSize = Math.min(ICON_SIZE, Math.floor(available * 0.6));
+        const iconSize = Math.max(1, Math.min(ICON_SIZE, Math.floor(available * 0.75)));
         const slots = Math.max(1, Math.floor((width * this._BASE_SCALE - 2 * edge + spacing) / (iconSize + spacing)));
         const overlap = 8 * this._scaleFactor;
         const iconBox = new St.BoxLayout({
